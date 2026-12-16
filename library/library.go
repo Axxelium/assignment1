@@ -1,5 +1,7 @@
 package library
 
+import "fmt"
+
 type Book struct {
 	ID         string
 	Title      string
@@ -14,4 +16,25 @@ func NewLibrary() *Library {
 	return &Library{
 		books: make(map[string]Book),
 	}
+}
+
+func (l *Library) AddBook(b Book) error {
+	if _, exist := l.books[b.ID]; exist {
+		return fmt.Errorf("book with ID %s already exists", b.ID)
+	}
+	l.books[b.ID] = b
+	return nil
+}
+
+func (l *Library) BorrowBook(id string) error {
+	book, exist := l.books[id]
+	if !exist {
+		return fmt.Errorf("book with ID %s does not exist", id)
+	}
+	if book.IsBorrowed {
+		return fmt.Errorf("book with ID %s is borrowed", id)
+	}
+	book.IsBorrowed = true
+	l.books[id] = book
+	return nil
 }
