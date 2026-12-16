@@ -35,8 +35,25 @@ func (l *Library) RunLibraryMenu(scanner *bufio.Scanner) {
 			}
 
 		case "2":
+			id := readLine(scanner, "ID")
+			err := l.BorrowBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed")
+			}
+
 		case "3":
+			id := readLine(scanner, "ID")
+			err := l.ReturnBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned")
+			}
 		case "4":
+			fmt.Println("List of free books:")
+			l.ListAvailableBooks()
 		case "0":
 			return
 
