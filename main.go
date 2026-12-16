@@ -5,11 +5,13 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/Axxelium/assignment1/library"
 )
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-	// lib := library.NewLibrary()
+	lib := library.NewLibrary()
 
 	for {
 		fmt.Println("\n=== Main Menu ===")
@@ -23,7 +25,7 @@ func main() {
 
 		switch choice {
 		case "1":
-			// runLibraryMenu(lib, scanner) // или метод внутри пакета library
+			lib.RunLibraryMenu(scanner)
 		case "0":
 			fmt.Println("Goodbye!")
 			return
