@@ -23,9 +23,9 @@ func (l *Library) RunLibraryMenu(scanner *bufio.Scanner) {
 
 		switch choice {
 		case "1":
-			id := readLine(scanner, "ID")
-			title := readLine(scanner, "Title")
-			author := readLine(scanner, "Author")
+			id := readLine(scanner, "ID: ")
+			title := readLine(scanner, "Title: ")
+			author := readLine(scanner, "Author: ")
 
 			err := l.AddBook(Book{ID: id, Title: title, Author: author})
 			if err != nil {
@@ -35,7 +35,7 @@ func (l *Library) RunLibraryMenu(scanner *bufio.Scanner) {
 			}
 
 		case "2":
-			id := readLine(scanner, "ID")
+			id := readLine(scanner, "ID: ")
 			err := l.BorrowBook(id)
 			if err != nil {
 				fmt.Println("Error:", err)
@@ -44,7 +44,7 @@ func (l *Library) RunLibraryMenu(scanner *bufio.Scanner) {
 			}
 
 		case "3":
-			id := readLine(scanner, "ID")
+			id := readLine(scanner, "ID: ")
 			err := l.ReturnBook(id)
 			if err != nil {
 				fmt.Println("Error:", err)
@@ -52,8 +52,15 @@ func (l *Library) RunLibraryMenu(scanner *bufio.Scanner) {
 				fmt.Println("Book returned")
 			}
 		case "4":
-			fmt.Println("List of free books:")
-			l.ListAvailableBooks()
+			books := l.ListAvailableBooks()
+			if len(books) == 0 {
+				fmt.Println("No available books.")
+				continue
+			}
+			fmt.Println("Available books:")
+			for _, b := range books {
+				fmt.Printf("- [%s] %s by %s\n", b.ID, b.Title, b.Author)
+			}
 		case "0":
 			return
 
