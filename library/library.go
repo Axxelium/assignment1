@@ -38,3 +38,26 @@ func (l *Library) BorrowBook(id string) error {
 	l.books[id] = book
 	return nil
 }
+
+func (l *Library) ReturnBook(id string) error {
+	book, exist := l.books[id]
+	if !exist {
+		return fmt.Errorf("book with ID %s does not exist", id)
+	}
+	if !book.IsBorrowed {
+		return fmt.Errorf("book with ID %s is not borrowed", id)
+	}
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
+
+func (l *Library) ListAvailableBooks() []Book {
+	var avaiable []Book
+	for _, book := range l.books {
+		if !book.IsBorrowed {
+			avaiable = append(avaiable, book)
+		}
+	}
+	return avaiable
+}
