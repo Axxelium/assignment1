@@ -19,6 +19,9 @@ func NewLibrary() *Library {
 }
 
 func (l *Library) AddBook(b Book) error {
+	if b.ID == "" {
+		return fmt.Errorf("book ID cannot be empty")
+	}
 	if _, exist := l.books[b.ID]; exist {
 		return fmt.Errorf("book with ID %s already exists", b.ID)
 	}
@@ -53,11 +56,11 @@ func (l *Library) ReturnBook(id string) error {
 }
 
 func (l *Library) ListAvailableBooks() []Book {
-	var avaiable []Book
+	var available []Book
 	for _, book := range l.books {
 		if !book.IsBorrowed {
-			avaiable = append(avaiable, book)
+			available = append(available, book)
 		}
 	}
-	return avaiable
+	return available
 }
