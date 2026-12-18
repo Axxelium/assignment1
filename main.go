@@ -6,12 +6,17 @@ import (
 	"os"
 	"strings"
 
+	"github.com/Axxelium/assignment1/bank"
 	"github.com/Axxelium/assignment1/library"
 )
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	account := &bank.BankAccount{
+		AccountNumber: "KZ001",
+		HolderName:    "Arnur",
+	}
 
 	for {
 		fmt.Println("\n=== Main Menu ===")
@@ -26,6 +31,9 @@ func main() {
 		switch choice {
 		case "1":
 			lib.RunLibraryMenu(scanner)
+		case "4":
+			account.RunBankMenu(scanner)
+
 		case "0":
 			fmt.Println("Goodbye!")
 			return

@@ -10,7 +10,7 @@ type BankAccount struct {
 }
 
 func (b *BankAccount) Deposit(amount float64) error {
-	if amount > 0 {
+	if amount <= 0 {
 		return fmt.Errorf("deposit amount must be greater than 0\"")
 	}
 	b.Balance += amount
@@ -19,7 +19,7 @@ func (b *BankAccount) Deposit(amount float64) error {
 }
 
 func (b *BankAccount) Withdraw(amount float64) error {
-	if amount < 0 {
+	if amount <= 0 {
 		return fmt.Errorf("withdrawal amount must be greater than 0")
 	}
 	if b.Balance < amount {
