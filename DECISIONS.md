@@ -27,9 +27,9 @@ Arnur, SE-2507. Reviewer: Nariman.
 | #   | Check                | Result | Note |
 | --- | -------------------- | ------ | ---- |
 | 1   | go run, menu, go vet | Passed | –    |
-| 2   | Library errors       | Passed | –    |
-| 3   | Shapes 3-4-5         | Passed | –    |
-| 4   | Bank edge cases      | Passed | –    |
+| 2   | Library errors       | - | –    |
+| 3   | Shapes 3-4-5         | - | –    |
+| 4   | Bank edge cases      | - | –    |
 
 - The clearest name, and why: IsBorrowed in Book struct – clearly shows it is a boolean flag indicating book status
 - The least clear name, and why: b in AddBook – single-letter parameter name, could be more descriptive like book
@@ -47,20 +47,20 @@ Arnur, SE-2507. Reviewer: Nariman.
 | L5  | ReturnBook refuses a missing or not borrowed book                                 | OK     | –    |
 | L6  | ListAvailableBooks shows only books that are not borrowed                         | OK     | –    |
 | L7  | Menu: Add, Borrow, Return, List available, Back                                   | OK     | –    |
-| S1  | Shape interface with Area() and Perimeter() (float64)                             | OK     | –    |
-| S2  | Rectangle, Circle, Square, Triangle implement Shape; triangle uses Heron          | OK     | –    |
-| S3  | One []Shape loop prints type, area, perimeter with 2 decimals                     | OK     | –    |
-| C1  | Employee interface with GetDetails() string                                       | OK     | –    |
-| C2  | FullTimeEmployee and PartTimeEmployee both implement Employee                     | OK     | –    |
-| C3  | Company keeps map[uint64]Employee; NewCompany() *Company                          | OK     | –    |
-| C4  | AddEmployee refuses a duplicate ID                                                | OK     | –    |
-| C5  | ListEmployees prints the details of every employee                                | OK     | –    |
-| B1  | BankAccount has AccountNumber, HolderName, Balance (float64), a transaction slice | OK     | –    |
-| B2  | Deposit refuses 0 and negative amounts                                            | OK     | –    |
-| B3  | Withdraw refuses 0, negative and more than the balance                            | OK     | –    |
-| B4  | GetBalance() returns the balance                                                  | OK     | –    |
-| B5  | Only successful operations go into the history                                    | OK     | –    |
-| B6  | Menu: Deposit, Withdraw, Balance, Transaction history, Back                       | OK     | –    |
+| S1  | Shape interface with Area() and Perimeter() (float64)                             | -     | –    |
+| S2  | Rectangle, Circle, Square, Triangle implement Shape; triangle uses Heron          | -     | –    |
+| S3  | One []Shape loop prints type, area, perimeter with 2 decimals                     | -     | –    |
+| C1  | Employee interface with GetDetails() string                                       | -     | –    |
+| C2  | FullTimeEmployee and PartTimeEmployee both implement Employee                     | -     | –    |
+| C3  | Company keeps map[uint64]Employee; NewCompany() *Company                          | -     | –    |
+| C4  | AddEmployee refuses a duplicate ID                                                | -     | –    |
+| C5  | ListEmployees prints the details of every employee                                | -     | –    |
+| B1  | BankAccount has AccountNumber, HolderName, Balance (float64), a transaction slice | -     | –    |
+| B2  | Deposit refuses 0 and negative amounts                                            | -     | –    |
+| B3  | Withdraw refuses 0, negative and more than the balance                            | -     | –    |
+| B4  | GetBalance() returns the balance                                                  | -     | –    |
+| B5  | Only successful operations go into the history                                    | -     | –    |
+| B6  | Menu: Deposit, Withdraw, Balance, Transaction history, Back                       | -     | –    |
 
 ### Fix before Sunday 23:59
 
