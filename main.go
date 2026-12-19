@@ -8,6 +8,7 @@ import (
 
 	"github.com/Axxelium/assignment1/bank"
 	"github.com/Axxelium/assignment1/library"
+	"github.com/Axxelium/assignment1/shapes"
 )
 
 func main() {
@@ -31,6 +32,8 @@ func main() {
 		switch choice {
 		case "1":
 			lib.RunLibraryMenu(scanner)
+		case "2":
+			shapes.PrintShapes()
 		case "4":
 			account.RunBankMenu(scanner)
 
