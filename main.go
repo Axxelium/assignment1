@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/Axxelium/assignment1/bank"
+	"github.com/Axxelium/assignment1/company"
 	"github.com/Axxelium/assignment1/library"
 	"github.com/Axxelium/assignment1/shapes"
 )
@@ -34,6 +35,8 @@ func main() {
 			lib.RunLibraryMenu(scanner)
 		case "2":
 			shapes.PrintShapes()
+		case "3":
+			company.RunDemo()
 		case "4":
 			account.RunBankMenu(scanner)
 
