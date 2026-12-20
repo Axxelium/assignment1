@@ -5,6 +5,32 @@
     And for a solution I made a facade `library/libmenu.go` where I contains
     all CLI logic
 
+s
+---
+
+# Questions 
+
+## 1. Map in `Library` vs. Slice in `BankAccount`
+
+In `library/library.go`, `Library` stores books in `books map[string]Book` because almost every operation (`AddBook`, `BorrowBook`, and `ReturnBook`) looks up a book by its unique `ID`. A map provides O(1) average-time lookup and makes checking for duplicate or missing IDs straightforward. In `bank/bank.go`, `BankAccount` stores history in `Transactions []string` because transactions are sequential events that must stay in chronological order and can repeat identical amounts. If we swapped them, `Library` would need an O(n) linear scan through a slice on every borrow, return, or duplicate check. Meanwhile, storing bank transactions in a map would lose chronological ordering because Go randomizes map iteration, and we would have to invent artificial unique keys for each operation.
+
+## 2. Method Requiring a Pointer Receiver
+
+In `bank/bank.go`, `func (b *BankAccount) Deposit(amount float64) error` (as well as `Withdraw`) must use a pointer receiver so it modifies the actual `BankAccount` instance created in `main.go`. With a value receiver `(b BankAccount)`, Go passes a copy of the struct into `Deposit`, so updating `b.Balance` and appending to `b.Transactions` only mutates that temporary copy and is discarded as soon as the method returns. I verified this by temporarily removing `*` from `Deposit`, running `go run .`, and depositing `100` in `RunBankMenu` (`bank/bankmenu.go`). Although the menu printed `Deposited 100.00`, selecting option `3. Balance` still showed `0.00` and option `4. Transaction history` printed `No transactions yet.`. Restoring the `*BankAccount` pointer receiver fixed both immediately.
+
+## 3. Polymorphism in `Company.ListEmployees()`
+
+In `company/company.go`, the `Employee` interface declares a single method, `GetDetails() string`, which is satisfied implicitly by both `FullTimeEmployee` and `PartTimeEmployee` without an explicit `implements` keyword. Because both structs implement `Employee`, `Company` can store values of either type in the same `employees map[uint64]Employee` via `AddEmployee`. Inside `ListEmployees()`, the loop iterates over `c.employees` and calls `emp.GetDetails()` on each interface value without any type switch or concrete type check. At runtime, each interface value stores both the concrete type and its data, so Go uses dynamic dispatch to invoke either `FullTimeEmployee.GetDetails()` or `PartTimeEmployee.GetDetails()`.
+
+## 4. Change Request: Preserving Insertion Order in `Library`
+
+Currently, `ListAvailableBooks()` in `library/library.go` iterates over `l.books`, which gives non-deterministic order because Go randomizes map iteration. To list available books in the exact order they were added, I would add a second field `order []string` to the `Library` struct in `library/library.go` to keep book IDs in insertion order, and initialize it in `NewLibrary()`. In `AddBook(b Book) error`, after checking that `b.ID` does not already exist and storing `l.books[b.ID] = b`, I would append the new key with `l.order = append(l.order, b.ID)`. Then in `ListAvailableBooks() []Book`, I would loop over `l.order` instead of `l.books`, look up each entry via `book := l.books[id]`, and append it to `available` only if `!book.IsBorrowed`. This keeps O(1) lookups in `BorrowBook` and `ReturnBook` while guaranteeing deterministic insertion order when listing books.
+
+## 5. Checkpoint / Self-Check
+
+This was a self-check using all five checkpoint criteria from the assignment specification. Running `go run .` and `go vet ./...` confirmed that the top-level menu works cleanly and static analysis reports no issues, and the `3-4-5` triangle in `shapes/shapes.go` (`PrintShapes`) printed `area: 6.00` and `perimeter: 12.00`. During the checks, I caught and fixed three concrete bugs: a typo in the local variable name `avaiable` (renamed to `available`) and missing output loop in `library/libmenu.go` (`case "4"`), reversed and boundary comparison operators (`amount > 0` and `amount < 0` fixed to `amount <= 0`) in `bank/bank.go` (`Deposit` and `Withdraw`), and missing transaction logging for successful bank operations. For naming review, `ListAvailableBooks` in `library/library.go` is the clearest name because it states both the action and filter, whereas `readLine` in `library/libmenu.go` and `bank/bankmenu.go` is duplicated across two packages and slightly generic. After fixing the validation bugs and formatting with `gofmt -w .`, all edge cases (duplicate book IDs, missing book borrow, zero deposit, and overdraft withdrawal) behaved as required.
+
+
 
 
 
